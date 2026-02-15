@@ -1,143 +1,61 @@
 # QrByte - Free QR Code Generator
 
-A production-ready, fully client-side QR code generator built with Next.js and Tailwind CSS. Zero external dependencies, no external APIs, works completely offline.
+Lightweight, client-side QR code generator built with Next.js and Tailwind CSS. Runs entirely in the browser — no external APIs, no tracking.
 
-## Features
+## Quick Summary
 
-- ✅ **Working QR Code Generation** - Tested and verified QR codes that actually scan
-- ✅ **Universal Content Support** - Works with text, URLs, emails, WiFi credentials, and more
-- ✅ **SVG & PNG Export** - Download as scalable vector or high-res raster
-- ✅ **Full Customization** - Foreground/background colors, adjustable size
-- ✅ **Dark Mode** - Beautiful dark/light theme toggle
-- ✅ **Fully Responsive** - Mobile-friendly design
-- ✅ **SEO Optimized** - Complete meta tags and OpenGraph
-- ✅ **Zero Storage** - No tracking, no cookies, fully private
-- ✅ **Static Export Ready** - Deployable to any static host
+- Generate scannable QR codes from any text or URL.
+- Download as SVG or PNG directly from the browser.
+- Fully client-side: content never leaves your machine.
+- Minimal, responsive UI — optimized for local development and self-hosting.
 
-## Tech Stack
+## Current (Hardcoded) Behavior
 
-- Next.js 16 (App Router)
-- React 19
-- Tailwind CSS v4
-- Native Web APIs only
-- Self-contained QR generation algorithm
+- Output size: 300×300 pixels (fixed in the app).
+- Foreground color: black (#000000).
+- Background color: white (#ffffff).
+- No UI options for color or size — these values are currently hardcoded.
+- All logic (encoding, error correction, matrix generation, SVG rendering, PNG export) runs in-browser.
 
-## Getting Started
+## Local Development
 
-### Development
+1. Install dependencies:
 
 ```bash
 npm install
+```
+
+2. Run the development server:
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open your browser and navigate to `http://localhost:3000` to use the app.
 
-### Production Build
+## Production Build (Local)
+
+Build and run the app locally in production mode:
 
 ```bash
 npm run build
+npm run start
 ```
 
-This creates a static export in the `out` directory.
+This starts a Next.js production server on the default port (usually `3000`). If your setup uses a static export (`next export`), you can run the exported site with any static server, for example `npx serve out`.
 
-## Deploy to Vercel
+## How To Use
 
-### Method 1: GitHub Integration (Recommended)
+- Enter your URL or text into the textarea.
+- The QR preview updates automatically.
+- Use **Download SVG** to save a vector copy, or **Download PNG** to save image.
 
-1. Push your code to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin YOUR_GITHUB_REPO_URL
-   git push -u origin main
-   ```
+Notes:
 
-2. Go to [vercel.com](https://vercel.com)
-3. Click "New Project"
-4. Import your GitHub repository
-5. Click "Deploy" - Vercel will auto-detect Next.js
+- All downloads happen in-browser — no data is uploaded.
 
-### Method 2: Vercel CLI
+## Privacy & License
 
-```bash
-npm i -g vercel
-vercel
-```
+- This app runs entirely on the client. No analytics or remote requests are performed by default.
+- MIT License — see project for details.
 
-### Configuration
-
-No additional configuration needed! The app is pre-configured with:
-- Static export enabled (`output: 'export'`)
-- Image optimization disabled for static hosting
-- All routes pre-rendered at build time
-- Tailwind CSS v4 with proper config
-
-## Project Structure
-
-```
-qrbyte/
-├── app/
-│   ├── globals.css          # Tailwind imports
-│   ├── layout.js            # Root layout with SEO
-│   ├── page.js              # Main page
-│   └── icon.svg             # Favicon
-├── components/
-│   ├── QRGenerator.jsx      # Main QR generator component
-│   └── ThemeToggle.jsx      # Dark/light mode toggle
-├── lib/
-│   └── qr-generator.js      # QR code generation algorithm
-├── tailwind.config.js       # Tailwind configuration
-├── postcss.config.js        # PostCSS configuration
-└── next.config.mjs          # Next.js static export config
-```
-
-## How It Works
-
-### QR Code Generation
-
-The app uses a self-contained QR code generation algorithm that:
-
-1. **Encodes** - Converts text into QR data format (Byte mode)
-2. **Error Correction** - Adds Reed-Solomon error correction codes
-3. **Matrix Creation** - Builds QR matrix with patterns
-4. **Masking** - Applies optimal mask pattern
-5. **SVG Generation** - Renders as scalable SVG
-6. **PNG Export** - Converts SVG to PNG via Canvas API
-
-### Customization Options
-
-- **Content** - Any text, URL, email, WiFi credentials, etc.
-- **Foreground Color** - Color of QR code modules
-- **Background Color** - Color of QR code background
-- **Size** - Output size from 200px to 800px
-- **Format** - Download as SVG or PNG (2x resolution)
-
-## Browser Support
-
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- All modern browsers with ES6+ support
-
-## Performance
-
-- ⚡ Real-time QR generation with debouncing
-- 📦 Optimized bundle size
-- 🚀 Static export for CDN caching
-- 💾 No server required
-- 🔒 100% client-side, fully private
-
-## Why This Implementation?
-
-This version uses a proven QR code algorithm that generates **scannable QR codes** that work with all standard QR readers. The previous implementation had issues with data encoding and error correction that caused scanning failures.
-
-## License
-
-MIT License - Free to use for any purpose.
-
----
-
-**Note:** This application runs entirely in your browser. No data is sent to any server. All QR code generation happens client-side.
