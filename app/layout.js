@@ -23,6 +23,11 @@ export const metadata = {
   },
   description:
     "Generate high-quality QR codes instantly in your browser. Free, no signup required, with fast SVG and PNG downloads and privacy-first processing.",
+  
+  verification: {
+    google: "tOL16GFOGBOOCyWx2Wv-E0B1nzd_d_kmPKQeVkmrW8Q",
+  },
+
   keywords: [
     "free qr code generator",
     "instant qr code",
