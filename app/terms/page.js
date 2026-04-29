@@ -1,3 +1,5 @@
+import { siteUrl } from "../../lib/site-url";
+
 export const metadata = {
   title: "Terms of Service",
   description:
@@ -24,13 +26,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "/",
+      item: `${siteUrl}/`,
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Terms of Service",
-      item: "/terms",
+      item: `${siteUrl}/terms`,
     },
   ],
 };

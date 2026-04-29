@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
   title: "Guide",
@@ -34,13 +35,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "/",
+      item: `${siteUrl}/`,
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Guide",
-      item: "/guide",
+      item: `${siteUrl}/guide`,
     },
   ],
 };
